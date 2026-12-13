@@ -1,0 +1,325 @@
+/*
+  Structured layouts for optional website sections (gallery, certifications, contact…).
+  Structure lives here; each template sets the --tx-* properties and its own section heading,
+  so the same content takes on that template's character. Everything sits on the template's
+  grid and recomposes by container width: students choose a layout, never a position.
+*/
+.tx {
+  --tx-gap: var(--gap, 24px);
+  --tx-row: clamp(28px, 3.4cqi, 64px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--tx-ink, inherit);
+}
+.tx ul,
+.tx ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tx p,
+.tx h3,
+.tx blockquote {
+  margin: 0;
+}
+.tx-item {
+  min-width: 0;
+}
+.tx-title {
+  font-family: var(--tx-title-font, inherit);
+  font-size: var(--tx-title-size, clamp(1.15rem, 1.5cqi, 1.6rem));
+  font-weight: var(--tx-title-weight, 600);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+.tx-title a,
+a.tx-title {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.tx-title a:hover,
+a.tx-title:hover {
+  color: var(--tx-accent, inherit);
+}
+.tx-text,
+.tx-meta {
+  font-size: var(--tx-text-size, 1rem);
+  line-height: 1.6;
+  color: var(--tx-muted, inherit);
+  overflow-wrap: anywhere;
+}
+.tx-meta {
+  color: var(--tx-ink, inherit);
+  font-weight: 500;
+}
+.tx-date {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--tx-accent, inherit);
+}
+
+/* ---------- Pictures ---------- */
+.tx-media {
+  display: grid;
+  gap: var(--tx-row) var(--tx-gap);
+  align-items: start;
+}
+.tx-pic .tm-media {
+  aspect-ratio: var(--tx-ratio, 1.5) !important;
+  overflow: hidden;
+}
+.tx-pic .tm-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tx-cap {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  max-width: 46ch;
+}
+.tx-media[data-layout='grid'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tx-media[data-layout='two'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tx-media[data-layout='feature'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.tx-media[data-layout='feature'] .tx-cap {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--tx-gap);
+  max-width: none;
+}
+.tx-media[data-layout='lead'] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.tx-media[data-layout='lead'] > :first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.tx-media[data-layout='lead'] > :first-child .tx-title {
+  font-size: calc(var(--tx-title-size, clamp(1.15rem, 1.5cqi, 1.6rem)) * 1.5);
+}
+.tx-media[data-layout='lead'][data-count='1'] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.tx-media[data-layout='lead'][data-count='1'] > :first-child {
+  grid-column: span 1;
+}
+.tx-media[data-layout='list'] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.tx-media[data-layout='list'] .tx-item {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--tx-gap);
+  align-items: start;
+  padding: var(--tx-row) 0;
+  border-top: 1px solid var(--tx-rule, currentColor);
+}
+.tx-media[data-layout='list'] .tx-item:nth-child(even) .tx-pic {
+  order: 2;
+}
+.tx-media[data-layout='list'] .tx-cap {
+  margin-top: 0;
+}
+.tx-media[data-layout='list'] .tx-title {
+  font-size: calc(var(--tx-title-size, clamp(1.15rem, 1.5cqi, 1.6rem)) * 1.4);
+}
+
+/* ---------- Records: certificates, awards, courses, publications ---------- */
+.tx-record {
+  display: grid;
+}
+.tx-record .tx-main {
+  display: grid;
+  gap: 4px;
+}
+.tx-record[data-layout='list'] .tx-item {
+  display: grid;
+  grid-template-columns: minmax(5rem, 2fr) minmax(0, 10fr);
+  gap: var(--tx-gap);
+  padding: clamp(16px, 1.8cqi, 28px) 0;
+  border-top: 1px solid var(--tx-rule, currentColor);
+}
+.tx-record[data-layout='list'] .tx-item:last-child {
+  border-bottom: 1px solid var(--tx-rule, currentColor);
+}
+.tx-record[data-layout='list'] .tx-text {
+  max-width: 62ch;
+}
+.tx-record[data-layout='cards'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--tx-gap);
+}
+.tx-record[data-layout='cards'] .tx-item {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 11rem;
+  padding: clamp(18px, 1.8cqi, 28px);
+  border: 1px solid var(--tx-rule, currentColor);
+  background: var(--tx-card, transparent);
+}
+.tx-record[data-layout='cards'] .tx-main {
+  margin-top: auto;
+}
+.tx-record[data-layout='timeline'] {
+  position: relative;
+  max-width: 60rem;
+  gap: clamp(26px, 3cqi, 48px);
+  padding-left: clamp(22px, 2.4cqi, 40px);
+  border-left: 1px solid var(--tx-rule, currentColor);
+}
+.tx-record[data-layout='timeline'] .tx-item {
+  position: relative;
+  display: grid;
+  gap: 6px;
+}
+.tx-record[data-layout='timeline'] .tx-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * clamp(22px, 2.4cqi, 40px) - 5px);
+  top: 0.45em;
+  width: 9px;
+  height: 9px;
+  background: var(--tx-accent, currentColor);
+  border-radius: var(--tx-dot, 50%);
+}
+
+/* ---------- Testimonials ---------- */
+.tx-quote {
+  display: grid;
+  gap: var(--tx-row) var(--tx-gap);
+}
+.tx-quote blockquote {
+  font-family: var(--tx-title-font, inherit);
+  font-size: var(--tx-quote-size, clamp(1.4rem, 2.6cqi, 2.8rem));
+  font-weight: var(--tx-quote-weight, 500);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  max-width: 30ch;
+}
+.tx-quote blockquote p::before {
+  content: '\201C';
+}
+.tx-quote blockquote p::after {
+  content: '\201D';
+}
+.tx-by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 18px !important;
+  font-size: 0.9375rem;
+}
+.tx-by span {
+  color: var(--tx-muted, inherit);
+}
+.tx-quote[data-layout='columns'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tx-quote[data-layout='columns'] blockquote {
+  font-size: calc(var(--tx-quote-size, clamp(1.4rem, 2.6cqi, 2.8rem)) * 0.7);
+}
+
+/* ---------- Custom text ---------- */
+.tx-text[data-layout],
+.tx-lede {
+  display: grid;
+  gap: 1em;
+}
+.tx.tx-text[data-layout='column'] {
+  max-width: 62ch;
+  font-size: clamp(1.05rem, 1.25cqi, 1.3rem);
+  line-height: 1.7;
+  color: var(--tx-ink, inherit);
+}
+.tx.tx-text[data-layout='statement'] {
+  max-width: 26em;
+  font-family: var(--tx-title-font, inherit);
+  font-size: clamp(1.5rem, 3.1cqi, 3.4rem);
+  font-weight: var(--tx-quote-weight, 500);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--tx-ink, inherit);
+}
+
+/* ---------- Links and contact ---------- */
+.tx-lede {
+  max-width: 52ch;
+  margin-bottom: clamp(24px, 3cqi, 48px);
+  font-size: clamp(1.1rem, 1.5cqi, 1.5rem);
+  line-height: 1.5;
+}
+.tx-links[data-layout='list'] .tx-item {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 8px var(--tx-gap);
+  align-items: baseline;
+  padding: clamp(14px, 1.6cqi, 24px) 0;
+  border-top: 1px solid var(--tx-rule, currentColor);
+}
+.tx-links[data-layout='list'] .tx-item:last-child {
+  border-bottom: 1px solid var(--tx-rule, currentColor);
+}
+.tx-links[data-layout='row'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 2.4cqi, 40px) clamp(28px, 4cqi, 72px);
+}
+.tx-links[data-layout='row'] .tx-item {
+  display: grid;
+  gap: 4px;
+}
+.tx-links .tx-title {
+  font-size: calc(var(--tx-title-size, clamp(1.15rem, 1.5cqi, 1.6rem)) * 1.15);
+}
+
+/* ---------- Narrower containers: every layout steps down, none breaks ---------- */
+@container (max-width: 900px) {
+  .tx-media[data-layout='grid'],
+  .tx-record[data-layout='cards'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tx-media[data-layout='lead'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 600px) {
+  .tx-media[data-layout='two'],
+  .tx-media[data-layout='lead'][data-count='1'],
+  .tx-record[data-layout='cards'],
+  .tx-quote[data-layout='columns'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tx-media[data-layout='grid'],
+  .tx-media[data-layout='lead'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --tx-gap: 12px;
+  }
+  .tx-media[data-layout='list'] .tx-item,
+  .tx-media[data-layout='feature'] .tx-cap,
+  .tx-record[data-layout='list'] .tx-item,
+  .tx-links[data-layout='list'] .tx-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .tx-media[data-layout='list'] .tx-item:nth-child(even) .tx-pic {
+    order: 0;
+  }
+  .tx-media[data-layout='list'] .tx-cap {
+    margin-top: 6px;
+  }
+}

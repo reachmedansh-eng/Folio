@@ -1,0 +1,16 @@
+/* Shared by the signed-in side of the app (outside the onboarding). */
+
+/* Session restore placeholder (route guards) */
+.auth-pending {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: rgb(255 255 255 / 0.5);
+  animation: pending 1.2s var(--ease-folio) infinite alternate;
+}
+@keyframes pending {
+  from {
+    transform: scaleX(0.2);
+    opacity: 0.3;
+  }
+}

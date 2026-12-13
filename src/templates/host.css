@@ -1,0 +1,73 @@
+/* Shared host for all template renderers: container sizing + the type weights the templates use. */
+@import '@fontsource/poppins/200.css';
+@import '@fontsource/poppins/300.css';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/montserrat/200.css';
+@import '@fontsource/montserrat/300.css';
+@import '@fontsource/montserrat/400.css';
+@import '@fontsource/montserrat/500.css';
+@import '@fontsource/montserrat/600.css';
+@import '@fontsource/montserrat/700.css';
+
+@import './extras.css';
+
+/* --vh is one percent of the visible viewport: the window in full mode, the canvas in thumbnails. */
+.tpl-host {
+  --vh: var(--tpl-vh, 1svh);
+  container-type: inline-size;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+.tpl-host *,
+.tpl-host *::before,
+.tpl-host *::after {
+  box-sizing: border-box;
+}
+.tpl-host img {
+  display: block;
+  max-width: 100%;
+}
+.tpl-loading {
+  min-height: 60vh;
+}
+
+.tpl-thumb {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.tpl-thumb-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+
+/* The whole site, scaled into a scrolling box (the editor's live view) */
+.tpl-scaled {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.tpl-scaled-canvas[data-interactive] {
+  pointer-events: auto;
+}
+.tpl-scaled-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  user-select: none;
+}
