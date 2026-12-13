@@ -1,3 +1,4 @@
+import { appPath } from '../lib/appPath'
 import type { AuthError } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
 import { ROUTES } from '../routes'
@@ -38,7 +39,7 @@ function explain(error: AuthError | Error): AuthFailure {
   return new AuthFailure('unknown', error.message)
 }
 
-const dashboardUrl = () => `${window.location.origin}${ROUTES.dashboard}`
+const dashboardUrl = () => `${window.location.origin}${appPath(ROUTES.dashboard)}`
 
 /**
  * Creates an account. Resolves to `confirm` when the project requires email confirmation

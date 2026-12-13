@@ -1,3 +1,4 @@
+import { appPath } from '../lib/appPath'
 import { useCallback, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -166,7 +167,7 @@ export function Experience() {
         {/* Navigation */}
         <header className="nav" data-chrome>
           <button type="button" className="nav-mark" onClick={() => goTo(0)} aria-label="Folio, back to start">
-            <img src="/brand/wordmark.png" alt="Folio" width={187} height={79} />
+            <img src={appPath(appPath('/brand/wordmark.png'))} alt="Folio" width={187} height={79} />
           </button>
           <nav className="nav-links" aria-label="Primary">
             <Link to={ROUTES.about}>About</Link>

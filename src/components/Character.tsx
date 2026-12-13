@@ -1,7 +1,8 @@
+import { appPath } from '../lib/appPath'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { INTRO_GREY, PIECES, SCENES, SCENE_FOR_PIECE, type PieceKey } from '../data/scenes'
 
-const src = (key: PieceKey) => `/brand/pieces/${key}.png`
+const src = (key: PieceKey) => appPath(`/brand/pieces/${key}.png`)
 const mask = (key: PieceKey): CSSProperties => ({
   WebkitMaskImage: `url(${src(key)})`,
   maskImage: `url(${src(key)})`,

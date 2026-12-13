@@ -1,9 +1,10 @@
+import { appPath } from '../../lib/appPath'
 /**
  * Hero visual: the supplied editorial image of faceless people connecting, already cut into
  * a completed jigsaw (public/brand/dashboard/hero-puzzle.webp). Used as provided; swap `src`
  * to replace it without touching the layout, which reserves its 2 : 1 shape.
  */
-export const HERO_PUZZLE = { src: '/brand/dashboard/hero-puzzle.webp', width: 1774, height: 887 }
+export const HERO_PUZZLE = { src: appPath('/brand/dashboard/hero-puzzle.webp'), width: 1774, height: 887 }
 
 export function HeroPuzzle({
   src = HERO_PUZZLE.src,

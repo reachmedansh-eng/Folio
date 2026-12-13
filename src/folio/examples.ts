@@ -1,3 +1,4 @@
+import { appPath } from '../lib/appPath'
 import type { TemplateId } from '../templates/meta'
 import type { Achievement, Experience, ExtraItem, ExtraSection, ExtraType, Extracurricular, Interest, Leadership, Media, Project, Skill } from './model'
 import { DEFAULT_SITE, type FolioDoc } from './site'
@@ -22,7 +23,7 @@ export interface ExampleFolio {
   doc: FolioDoc
 }
 
-const pic = (name: string, aspect: number, alt: string): Media => ({ src: `/templates/samples/${name}.svg`, alt, aspect })
+const pic = (name: string, aspect: number, alt: string): Media => ({ src: appPath(`/templates/samples/${name}.svg`), alt, aspect })
 
 /** Builders keep the content readable and give every entry a stable id. */
 function build(key: string) {

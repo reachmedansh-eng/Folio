@@ -1,3 +1,4 @@
+import { appPath } from '../lib/appPath'
 import { CATEGORY_ORDER, MAX_ENTRIES, emptyFolio, type CategoryKey, type FolioData, type Identity } from './model'
 
 /**
@@ -21,7 +22,7 @@ const pick = <T,>(list: T[], i: number) => list[i % list.length]
  * Authored abstract studies (public/templates/samples) standing in for a student's own
  * pictures, so previews show the usual case: most projects and interests have an image.
  */
-const SAMPLE = (name: string) => `/templates/samples/${name}.svg`
+const SAMPLE = (name: string) => appPath(`/templates/samples/${name}.svg`)
 const PROJECT_MEDIA: [string, number][] = [['arches', 3 / 2], ['sphere', 4 / 5], ['bands', 3 / 2], ['board', 4 / 5], ['forms', 3 / 2]]
 const INTEREST_MEDIA: [string, number][] = [['leaves', 4 / 5], ['stage', 3 / 2], ['tiles', 1], ['ripples', 4 / 5], ['data', 3 / 2]]
 

@@ -1,3 +1,4 @@
+import { appPath } from '../../lib/appPath'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowRight, ImageIcon, X, type LucideIcon } from 'lucide-react'
@@ -11,8 +12,8 @@ import type { AvatarPreset } from '../store'
 /* ------------------------------------------------------------------ */
 const DEFAULT_AVATARS: Record<AvatarPreset, { src: string; scale: number; left: number; top: number }> = {
   // Circle measured in the 1254 × 1254 files: male spans 95–1155, female 142–1102.
-  male: { src: '/brand/avatars/default-male.webp', scale: 1.195, left: -9.6, top: -10.2 },
-  female: { src: '/brand/avatars/default-female.webp', scale: 1.318, left: -15.4, top: -15.2 },
+  male: { src: appPath('/brand/avatars/default-male.webp'), scale: 1.195, left: -9.6, top: -10.2 },
+  female: { src: appPath('/brand/avatars/default-female.webp'), scale: 1.318, left: -15.4, top: -15.2 },
 }
 
 export function Avatar({ src, preset = 'male', size = 120, label }: { src?: string | null; preset?: AvatarPreset; size?: number; label: string }) {

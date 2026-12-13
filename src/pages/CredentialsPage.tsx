@@ -1,3 +1,4 @@
+import { appPath } from '../lib/appPath'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import gsap from 'gsap'
@@ -85,7 +86,7 @@ export default function CredentialsPage() {
 
           <div ref={signature} className="signature">
             <Link to={ROUTES.onboarding} className="signature-mark" aria-label="Folio, back to the introduction" data-rise>
-              <img src="/brand/wordmark.png" alt="Folio" width={187} height={79} />
+              <img src={appPath(appPath('/brand/wordmark.png'))} alt="Folio" width={187} height={79} />
             </Link>
             <p className="signature-tagline" data-rise>
               Every piece, builds your story.

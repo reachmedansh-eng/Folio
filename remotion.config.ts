@@ -15,6 +15,7 @@ Config.overrideWebpackConfig((config) => {
       new webpack.DefinePlugin({
         'import.meta.env.DEV': 'false',
         'import.meta.env.PROD': 'true',
+        'import.meta.env.BASE_URL': JSON.stringify('/'),
         'import.meta.env.VITE_SUPABASE_URL': 'undefined',
         'import.meta.env.VITE_SUPABASE_ANON_KEY': 'undefined',
       }),
