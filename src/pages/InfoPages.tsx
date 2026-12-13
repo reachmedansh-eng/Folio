@@ -18,7 +18,7 @@ function InfoShell({ title, children }: { title: string; children: ReactNode }) 
       </a>
       <header className="info-nav">
         <Link to={ROUTES.onboarding} className="info-mark" aria-label="Folio, back to the introduction">
-          <img src={appPath(appPath('/brand/wordmark.png'))} alt="Folio" width={187} height={79} />
+          <img src={appPath('/brand/wordmark.png')} alt="Folio" width={187} height={79} />
         </Link>
         <nav className="info-links" aria-label="Primary">
           <NavLink to={ROUTES.about}>About</NavLink>

@@ -52,7 +52,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
       <aside className="sidebar" data-open={open || undefined} aria-label="Dashboard">
         <div className="sidebar-top">
           <Link to={ROUTES.dashboard} className="sidebar-mark" onClick={onClose} aria-label="Folio home">
-            <img src={appPath(appPath('/brand/wordmark.png'))} alt="Folio" width={187} height={79} />
+            <img src={appPath('/brand/wordmark.png')} alt="Folio" width={187} height={79} />
           </Link>
           <button type="button" className="icon-btn sidebar-close" onClick={onClose} aria-label="Close menu">
             <X strokeWidth={1.5} aria-hidden="true" />

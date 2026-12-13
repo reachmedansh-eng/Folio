@@ -209,7 +209,7 @@ export function TopBar({ onMenu }: { onMenu: () => void }) {
       <button type="button" className="icon-btn menu-btn" onClick={onMenu} aria-label="Open menu">
         <Menu aria-hidden="true" strokeWidth={1.5} />
       </button>
-      <img src={appPath(appPath('/brand/wordmark.png'))} alt="Folio" width={187} height={79} className="topbar-mark" />
+      <img src={appPath('/brand/wordmark.png')} alt="Folio" width={187} height={79} className="topbar-mark" />
       <div className="topbar-tools">
         <SearchBox />
         <span className="topbar-divider" aria-hidden="true" />
